@@ -72,7 +72,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .site-head .in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
 .logo{font-family:var(--serif);font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em}
 .logo small{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--gold);margin-left:6px;letter-spacing:.04em}
-.gnb{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.gnb{display:flex;gap:18px;margin-left:auto;font-size:14.5px;white-space:nowrap}
+@media (max-width:1080px){.site-head .gnb{display:none}.site-head .head-call{margin-left:auto}}
 .gnb a{text-decoration:none;color:var(--ink-soft)}
 .gnb a[aria-current]{color:var(--ink);font-weight:500}
 .head-call{text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;white-space:nowrap}
@@ -217,10 +218,12 @@ table.cmp td{width:42%}
   <div class="in">
     <a class="logo" href="index.html">피터의 복원<small>Peter’s Restoration</small></a>
     <nav class="gnb" aria-label="주요 메뉴">
-      <a href="case.html" aria-current="page">복원사례</a>
-      <a href="index.html#services">서비스</a>
-      <a href="index.html#faq">자주 묻는 질문</a>
-      <a href="#ct-h">시공 문의</a>
+      <a href="about.html">피터의 복원 소개</a>
+      <a href="service.html">복원 서비스</a>
+      <a href="case.html" aria-current="page">복원 사례</a>
+      <a href="business.html">호텔·기업 복원</a>
+      <a href="education.html">복원 교육</a>
+      <a href="contact.html">상담 문의</a>
     </nav>
     <a class="head-call" href="tel:01036657273">010-3665-7273</a>
   </div>
