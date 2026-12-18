@@ -297,7 +297,6 @@ function ServicePage(){
 const enc=t=>encodeURIComponent(t);
 const SMS_PERSONAL="sms:01036657273?&body="+enc("[복원문의]\n지역:\n품목:\n손상 내용:\n(사진 첨부)");
 const SMS_BIZ="sms:01036657273?&body="+enc("[호텔·기업 문의]\n회사·현장명:\n담당자:\n손상 위치·내용:\n희망 일정(야간 가능 여부):\n(사진 첨부)");
-const SMS_DECK="sms:01036657273?&body="+enc("[회사 소개서 요청]\n회사명:\n담당자:\n받으실 이메일:");
 
 const photoTips=[
  ["image","전체 사진 1장","손상된 물건이나 공간 전체가 보이게 찍어 주세요."],
@@ -319,7 +318,7 @@ const bizPrograms=[
  ["award","등급심사 · 리뉴얼 전 집중복원","심사나 오픈 일정에 맞춰 손상 부위를 한 번에 정리합니다."],
  ["refresh-cw","복원 주치의 (연간 유지보수)","정기적으로 시설을 살피고 손상이 커지기 전에 복원합니다."],
 ];
-const bizPaper=["견적서","작업 보고서 (전 · 후 사진)","세금계산서 발행","하자보증 안내"];
+const bizPaper=["견적서","작업 보고서 (전 · 후 사진)","세금계산서 발행"];
 const bizFields=["특급 호텔 · 리조트","대기업 사옥 · 사무실","백화점 · 명품 매장","브랜드 쇼룸 · 전시장","미술관 · 갤러리","병원 · 의료시설","공공기관","아파트 공용부"];
 const bizCases=[
  ["인스파이어 호텔","로비 프런트 대리석 데스크, 화장실 테라조 바닥 크랙","case-hotel-marble-frontdesk.html"],
@@ -429,10 +428,7 @@ function ContactPage(){
             <a href={SMS_BIZ} className="bg-gold text-[#161412] font-semibold px-7 py-4 rounded-full hover:bg-[var(--gold2)] transition-colors flex items-center justify-center gap-2">
               <Icon name="message-square-text" size={18}/><span className="text-left"><span className="block">기업 문의 문자 보내기</span><span className="block text-xs font-normal opacity-80">현장명 · 담당자 양식이 자동 입력됩니다</span></span>
             </a>
-            <a href={SMS_DECK} className="border border-[#4a4438] px-7 py-4 rounded-full hover:border-[var(--gold)] hover:text-[var(--gold2)] transition-colors flex items-center justify-center gap-2">
-              <Icon name="file-text" size={18}/><span className="text-left"><span className="block">회사 소개서 요청</span><span className="block text-xs font-normal opacity-70">내부 보고용 자료가 필요하실 때</span></span>
-            </a>
-            <a href={TEL_HREF} className="border border-[#4a4438] px-7 py-4 rounded-full hover:border-[var(--gold)] hover:text-[var(--gold2)] transition-colors flex items-center justify-center gap-2">
+                        <a href={TEL_HREF} className="border border-[#4a4438] px-7 py-4 rounded-full hover:border-[var(--gold)] hover:text-[var(--gold2)] transition-colors flex items-center justify-center gap-2">
               <Icon name="phone" size={18}/><span>{TEL}</span>
             </a>
           </div>
@@ -451,7 +447,7 @@ function ContactPage(){
             <div className="border border-[var(--gold)]/40 rounded-2xl p-6 md:p-7">
               <h3 className="serif text-lg font-bold leading-[1.45] mb-2 gold">결재에 필요한 서류, 함께 챙깁니다</h3>
               <p className="text-sm text-[var(--muted)] leading-relaxed mb-5">내부 보고와 정산이 막히지 않도록 준비해 드립니다.</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid sm:grid-cols-3 gap-2">
                 {bizPaper.map(t=><div key={t} className="flex items-center gap-2 text-sm bg-[var(--bg2)] rounded-lg px-3 py-2.5"><Icon name="file-check-2" size={15} className="gold shrink-0"/>{t}</div>)}
               </div>
             </div>
