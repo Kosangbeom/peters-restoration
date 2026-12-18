@@ -63,8 +63,13 @@ HUBS = {
         "h1": "복원 문의 · 개인 및 호텔 기업체 상담",
         "desc": "피터의 복원 복원 문의. 개인 고객은 손상 사진과 지역을 문자로 보내 주시면 바로 확인해 드립니다. 호텔·기업체는 무료 손상 진단, 야간 작업, 세금계산서·작업 보고서까지 안내합니다. 24시간 365일 상담 010-3665-7273.",
     },
+    "faq.html": {
+        "title": "자주 묻는 질문 FAQ · 복원 비용 시간 소재 | 피터의복원",
+        "h1": "피터의복원 자주 묻는 질문 FAQ",
+        "desc": "복원 비용은 얼마인지, 작업 시간은 얼마나 걸리는지, 어떤 소재까지 가능한지. 가구·대리석·가죽·명품·악기 복원부터 호텔·기업 야간 작업, 복원 교육까지 피터의 복원 자주 묻는 질문을 모았습니다.",
+    },
 }
-NAV = [("index.html", "홈"), ("case.html", "복원 사례"), ("service.html", "복원 서비스"), ("education.html", "복원 교육"), ("contact.html", "복원 문의")]
+NAV = [("index.html", "홈"), ("case.html", "복원 사례"), ("service.html", "복원 서비스"), ("education.html", "복원 교육"), ("faq.html", "FAQ"), ("contact.html", "복원 문의")]
 
 IMG_RE = re.compile(r"data:image/[a-zA-Z+]+;base64,[A-Za-z0-9+/=]+")
 
@@ -250,7 +255,7 @@ def main():
             continue
         src = read(page)
         new = set_head(src, page, info["title"], info["desc"])
-        if '<div id="root">' in new:
+        if '<div id="root">' in new and page != "faq.html":  # FAQ는 질문·답 본문을 그대로 둠
             new = set_static(new, static_block(page, cases))
         if new != src:
             write(page, new)
