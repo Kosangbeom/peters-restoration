@@ -474,12 +474,13 @@ function CasePage(){
 }
 
 function Header({current,menuOpen,setMenuOpen}){
-  const nav=[["portfolio","복원 사례"],["services","복원 서비스"],["education","복원 교육"],["faq","FAQ"],["contact","복원 문의"]];
+  const nav=[["about","피터의 복원 소개"],["services","복원 서비스"],["portfolio","복원 사례"],["business","호텔·기업 복원"],["education","복원 교육"],["contact","상담 문의"]];
   const hrefFor=(id)=>{
-    if(id==="portfolio") return "case.html";
+    if(id==="about") return "about.html";
     if(id==="services") return "service.html";
+    if(id==="portfolio") return "case.html";
+    if(id==="business") return "business.html";
     if(id==="education") return "education.html";
-    if(id==="faq") return "faq.html";
     if(id==="contact") return "contact.html";
     return "#"+id;
   };
@@ -490,11 +491,11 @@ function Header({current,menuOpen,setMenuOpen}){
           <span className="text-[9px] tracking-[0.35em] text-[var(--muted)] mb-1">아티스틱 복원 전문</span>
           <span className="serif text-xl font-bold tracking-wide gold">피터의 복원</span>
         </a>
-        <nav className="hidden lg:flex gap-8 text-sm text-[var(--muted)]">
+        <nav className="hidden lg:flex gap-6 xl:gap-8 text-sm text-[var(--muted)] whitespace-nowrap">
           {nav.map(([id,label])=> <a key={id} href={hrefFor(id)} className="hover:text-[var(--gold2)] transition-colors">{label}</a>)}
         </nav>
         <div className="flex items-center gap-3">
-          <a href={SMS_HREF} className="hidden sm:inline-block bg-gold text-[#161412] text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[var(--gold2)] transition-colors">복원 문의</a>
+          <a href={SMS_HREF} className="hidden sm:inline-block bg-gold text-[#161412] text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[var(--gold2)] transition-colors">상담 문의</a>
           <button className="lg:hidden text-[var(--beige)]" onClick={()=>setMenuOpen(!menuOpen)}><Icon name={menuOpen?"x":"menu"}/></button>
         </div>
       </div>
